@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fin Mart — Direct Share Advisory &amp; Financial Products</title>
+  <meta name="description" content="Explore illustrative direct equity advisory plans, sample calls, a position sizing calculator, and financial products from Fin Mart in Delhi." />
+  <meta property="og:title" content="Fin Mart — Direct Share Advisory &amp; Financial Products" />
+  <meta property="og:description" content="Explore sample advisory plans, stock calls, a risk-reward calculator, and financial products." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sursaurabh101-lang.github.io/fin-mart/" />
+  <meta name="color-scheme" content="light" />
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#059669" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -16,10 +22,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    html { scroll-behavior: smooth; }
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    :focus-visible { outline: 3px solid #10b981; outline-offset: 3px; }
+    .skip-link { transform: translateY(-160%); transition: transform 160ms ease; }
+    .skip-link:focus { transform: translateY(0); }
+    .mobile-quick-nav { scrollbar-width: thin; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <a class="skip-link fixed left-3 top-3 z-50 rounded-lg bg-white px-4 py-3 text-sm font-semibold text-slate-900 shadow-lg" href="#main-content">Skip to main content</a>
 
   <!-- 1. HEADER -->
   <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-20">
@@ -34,7 +50,7 @@
         </div>
       </div>
 
-      <nav class="flex items-center gap-2 sm:gap-4">
+      <nav class="flex items-center gap-2 sm:gap-4" aria-label="Primary navigation">
         <a href="#advisory-desk" class="text-sm font-medium text-slate-600 hover:text-emerald-700 hidden md:inline">Sample Calls</a>
         <a href="#catalog" class="text-sm font-medium text-slate-600 hover:text-emerald-700 hidden md:inline">Plans</a>
         <a href="#calculator-section" class="text-sm font-medium text-slate-600 hover:text-emerald-700 hidden md:inline">Calculator</a>
@@ -49,13 +65,21 @@
         <button
           id="open-summary-btn"
           type="button"
+          aria-haspopup="dialog"
+          aria-controls="summary-modal"
           class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition cursor-pointer"
         >
           <span>Shortlist</span>
-          <span id="shortlist-count" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-emerald-500 text-white text-xs font-semibold">0</span>
+          <span id="shortlist-count" aria-live="polite" aria-atomic="true" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-emerald-500 text-white text-xs font-semibold">0</span>
         </button>
       </nav>
     </div>
+    <nav class="mobile-quick-nav md:hidden max-w-6xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto" aria-label="Quick links">
+      <a href="#catalog" class="shrink-0 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Plans</a>
+      <a href="#advisory-desk" class="shrink-0 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Sample calls</a>
+      <a href="#calculator-section" class="shrink-0 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Calculator</a>
+      <a href="#inquiries-section" class="shrink-0 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800">Inquiries</a>
+    </nav>
   </header>
 
   <!-- 2. HERO BANNER — DIRECT SHARE ADVISORY FIRST -->
@@ -70,7 +94,7 @@
             Research-Backed <span class="text-emerald-400">Direct Share Advisory</span> Built for Disciplined Investors
           </h2>
           <p class="text-slate-300 text-sm sm:text-base mt-3 max-w-2xl leading-relaxed">
-            Sell high-conviction equity research, swing setups, and model stock portfolios right alongside SIPs, FDs, and insurance—all in one clean storefront.
+            Explore sample direct equity setups and model portfolios alongside SIPs, fixed deposits, and insurance options. Sample data is for demonstration and is not a live recommendation.
           </p>
 
           <div class="flex flex-wrap gap-3 mt-6">
@@ -148,7 +172,7 @@
   </section>
 
   <!-- 3. MAIN CONTENT -->
-  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 flex-1 space-y-12">
+  <main id="main-content" class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 flex-1 space-y-12">
 
     <!-- 3A. ADVISORY & PRODUCT CATALOG -->
     <section id="catalog">
@@ -159,11 +183,11 @@
         </div>
 
         <div id="filter-bar" class="flex flex-wrap md:flex-nowrap gap-1.5 shrink-0" role="group" aria-label="Filter products by category">
-          <button type="button" data-category="Equity Advisory" class="filter-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer bg-emerald-600 text-white">Equity Advisory</button>
-          <button type="button" data-category="All" class="filter-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">All</button>
-          <button type="button" data-category="Investment" class="filter-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Investment</button>
-          <button type="button" data-category="Savings" class="filter-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Savings</button>
-          <button type="button" data-category="Insurance" class="filter-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Insurance</button>
+          <button type="button" data-category="Equity Advisory" aria-pressed="true" class="filter-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer bg-emerald-600 text-white">Equity Advisory</button>
+          <button type="button" data-category="All" aria-pressed="false" class="filter-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">All</button>
+          <button type="button" data-category="Investment" aria-pressed="false" class="filter-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Investment</button>
+          <button type="button" data-category="Savings" aria-pressed="false" class="filter-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Savings</button>
+          <button type="button" data-category="Insurance" aria-pressed="false" class="filter-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Insurance</button>
         </div>
       </div>
 
@@ -184,14 +208,16 @@
 
         <div class="flex flex-wrap items-center gap-2">
           <div id="call-filter-bar" class="flex flex-wrap gap-1.5" role="group" aria-label="Filter sample calls by horizon">
-            <button type="button" data-horizon="All" class="call-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-900 text-white">All Calls</button>
-            <button type="button" data-horizon="Swing" class="call-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">Swing</button>
-            <button type="button" data-horizon="Positional" class="call-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">Positional</button>
-            <button type="button" data-horizon="Long-Term" class="call-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">Long-Term</button>
+            <button type="button" data-horizon="All" aria-pressed="true" class="call-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-900 text-white">All Calls</button>
+            <button type="button" data-horizon="Swing" aria-pressed="false" class="call-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">Swing</button>
+            <button type="button" data-horizon="Positional" aria-pressed="false" class="call-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">Positional</button>
+            <button type="button" data-horizon="Long-Term" aria-pressed="false" class="call-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">Long-Term</button>
           </div>
           <button
             id="toggle-add-call-btn"
             type="button"
+            aria-controls="add-call-form"
+            aria-expanded="false"
             class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer whitespace-nowrap"
           >
             + Add New Call
@@ -383,7 +409,7 @@
             <h3 class="text-lg sm:text-xl font-bold text-slate-900">Saved Client Inquiries</h3>
             <span id="inquiry-count-badge" class="inline-flex items-center justify-center min-w-6 h-5 px-2 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">0</span>
           </div>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">Submitted callback requests appear here automatically. Click a status badge to track follow-ups.</p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Submitted callback requests appear here automatically. Click a status badge to track follow-ups. <span class="font-medium text-slate-600">Requests are saved only in this browser on this device.</span></p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
@@ -440,6 +466,8 @@
           <button
             id="toggle-brand-settings-btn"
             type="button"
+            aria-controls="brand-settings-form"
+            aria-expanded="false"
             class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition cursor-pointer"
           >
             Edit Brand Settings
@@ -515,7 +543,7 @@
   </footer>
 
   <!-- 5. SHORTLIST & LEAD CAPTURE MODAL -->
-  <div id="summary-modal" class="fixed inset-0 z-30 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+  <div id="summary-modal" class="fixed inset-0 z-30 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-subtitle" tabindex="-1">
     <div class="bg-white rounded-2xl shadow-xl max-w-md w-full overflow-hidden border border-slate-200">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <div>
@@ -538,13 +566,15 @@
       <!-- Step B: Customer Lead Capture Form -->
       <form id="lead-form" class="hidden" novalidate>
         <div class="p-5 space-y-4 max-h-[65vh] overflow-y-auto">
-          <div id="form-error" class="hidden text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></div>
+          <p class="text-xs leading-relaxed text-slate-600 rounded-xl border border-sky-200 bg-sky-50 p-3">If you submit the form, your details are saved only in this browser on this device and are not sent automatically. If you choose to open WhatsApp, the app prepares a message for you to review and send. <a href="./privacy.html" class="font-semibold text-sky-800 underline underline-offset-2">Privacy details</a>.</p>
+          <div id="form-error" class="hidden text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2" role="alert"></div>
 
           <div>
             <label for="lead-name" class="block text-xs font-semibold text-slate-700 mb-1">Full Name <span class="text-rose-500">*</span></label>
             <input
               id="lead-name"
               type="text"
+              autocomplete="name"
               placeholder="e.g., Rahul Sharma"
               class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
             />
@@ -555,6 +585,8 @@
             <input
               id="lead-phone"
               type="tel"
+              autocomplete="tel"
+              inputmode="tel"
               placeholder="e.g., 9876543210"
               maxlength="13"
               class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
@@ -630,7 +662,7 @@
   </div>
 
   <!-- 6. TOAST NOTIFICATION -->
-  <div id="toast" class="fixed bottom-5 right-5 z-40 hidden bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-40 hidden bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script>
     // =====================================================
@@ -1007,6 +1039,7 @@
             <button
               type="button"
               data-product-id="${product.id}"
+              aria-pressed="${isSelected}"
               class="toggle-btn mt-5 w-full py-2.5 px-4 rounded-xl text-sm font-semibold transition cursor-pointer ${
                 isSelected
                   ? 'bg-emerald-50 text-emerald-700 border border-emerald-300 hover:bg-emerald-100'
@@ -1220,6 +1253,7 @@
       leadSuccessView.classList.add('hidden');
       formError.classList.add('hidden');
       renderModal();
+      if (!summaryModal.classList.contains('hidden')) requestCallbackBtn.focus();
     }
 
     function showLeadFormStep() {
@@ -1235,16 +1269,56 @@
       leadNameInput.focus();
     }
 
+    let modalReturnFocus = null;
+
     function openModal() {
+      modalReturnFocus = document.activeElement;
       showReviewStep();
       summaryModal.classList.remove('hidden');
       summaryModal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+      closeModalBtn.focus();
     }
 
     function closeModal() {
       summaryModal.classList.add('hidden');
       summaryModal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+      if (modalReturnFocus && typeof modalReturnFocus.focus === 'function') {
+        modalReturnFocus.focus();
+      }
     }
+
+    document.addEventListener('keydown', (event) => {
+      if (summaryModal.classList.contains('hidden')) return;
+
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+      const focusable = Array.from(summaryModal.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )).filter(element => element.getClientRects().length > 0);
+
+      if (focusable.length === 0) {
+        event.preventDefault();
+        summaryModal.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
 
     // =====================================================
     // PART 4: EVENTS — React to clicks
@@ -1257,6 +1331,7 @@
       filterBar.querySelectorAll('.filter-btn').forEach(b => {
         const isActive = b.dataset.category === activeCategory;
         const isAdvisoryTab = b.dataset.category === 'Equity Advisory';
+        b.setAttribute('aria-pressed', String(isActive));
         b.className = isActive
           ? `filter-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer ${isAdvisoryTab ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white'}`
           : 'filter-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:bg-slate-100';
@@ -1271,6 +1346,7 @@
 
       callFilterBar.querySelectorAll('.call-filter-btn').forEach(b => {
         const isActive = b.dataset.horizon === activeHorizon;
+        b.setAttribute('aria-pressed', String(isActive));
         b.className = isActive
           ? 'call-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-900 text-white'
           : 'call-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200';
@@ -1446,15 +1522,18 @@
       const isHidden = addCallForm.classList.contains('hidden');
       if (isHidden) {
         addCallForm.classList.remove('hidden');
+        toggleAddCallBtn.setAttribute('aria-expanded', 'true');
         callFormError.classList.add('hidden');
         callIdeaInput.focus();
       } else {
         addCallForm.classList.add('hidden');
+        toggleAddCallBtn.setAttribute('aria-expanded', 'false');
       }
     });
 
     cancelAddCallBtn.addEventListener('click', () => {
       addCallForm.classList.add('hidden');
+      toggleAddCallBtn.setAttribute('aria-expanded', 'false');
       callFormError.classList.add('hidden');
       addCallForm.reset();
     });
@@ -1706,11 +1785,13 @@
         brandNameInput.focus();
       } else {
         brandSettingsForm.classList.add('hidden');
+        toggleBrandSettingsBtn.setAttribute('aria-expanded', 'false');
       }
     });
 
     closeBrandSettingsBtn.addEventListener('click', () => {
       brandSettingsForm.classList.add('hidden');
+      toggleBrandSettingsBtn.setAttribute('aria-expanded', 'false');
     });
 
     brandSettingsForm.addEventListener('submit', (event) => {
