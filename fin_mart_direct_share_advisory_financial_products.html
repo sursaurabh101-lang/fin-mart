@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fin Mart — Direct Share Advisory &amp; Financial Products</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#059669" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Fin Mart" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- 1. HEADER -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          ₹
+        </div>
+        <div>
+          <h1 id="header-brand-name" class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight">Fin Mart</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">Direct Share Advisory · Delhi</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-2 sm:gap-4">
+        <a href="#advisory-desk" class="text-sm font-medium text-slate-600 hover:text-emerald-700 hidden md:inline">Sample Calls</a>
+        <a href="#catalog" class="text-sm font-medium text-slate-600 hover:text-emerald-700 hidden md:inline">Plans</a>
+        <a href="#calculator-section" class="text-sm font-medium text-slate-600 hover:text-emerald-700 hidden md:inline">Calculator</a>
+        <a href="#inquiries-section" class="text-sm font-medium text-slate-600 hover:text-emerald-700 hidden md:inline">Inquiries (<span id="nav-inquiry-count">0</span>)</a>
+        <button
+          id="install-pwa-btn"
+          type="button"
+          class="hidden items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap"
+        >
+          Install App
+        </button>
+        <button
+          id="open-summary-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition cursor-pointer"
+        >
+          <span>Shortlist</span>
+          <span id="shortlist-count" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-emerald-500 text-white text-xs font-semibold">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 2. HERO BANNER — DIRECT SHARE ADVISORY FIRST -->
+  <section class="bg-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-300 bg-emerald-950/80 border border-emerald-700/60 px-3 py-1 rounded-full mb-4">
+            Fin Mart · Direct Equity Advisory
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Research-Backed <span class="text-emerald-400">Direct Share Advisory</span> Built for Disciplined Investors
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base mt-3 max-w-2xl leading-relaxed">
+            Sell high-conviction equity research, swing setups, and model stock portfolios right alongside SIPs, FDs, and insurance—all in one clean storefront.
+          </p>
+
+          <div class="flex flex-wrap gap-3 mt-6">
+            <a href="#catalog" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition">
+              Explore Advisory Plans
+            </a>
+            <a href="#advisory-desk" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-medium text-sm transition">
+              Preview Sample Calls
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Value Highlights -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+          <div class="bg-slate-800/80 border border-slate-700/70 rounded-2xl p-4">
+            <div class="text-xs font-medium text-slate-400 uppercase tracking-wide">Core Focus</div>
+            <div class="text-lg font-bold text-white mt-1">Direct Equity</div>
+            <div class="text-xs text-emerald-400 mt-1">Entry · Target · Stop-Loss</div>
+          </div>
+          <div class="bg-slate-800/80 border border-slate-700/70 rounded-2xl p-4">
+            <div class="text-xs font-medium text-slate-400 uppercase tracking-wide">Call Horizons</div>
+            <div class="text-lg font-bold text-white mt-1">3 Formats</div>
+            <div class="text-xs text-slate-300 mt-1">Swing · Positional · Long-Term</div>
+          </div>
+          <div class="bg-slate-800/80 border border-slate-700/70 rounded-2xl p-4">
+            <div class="text-xs font-medium text-slate-400 uppercase tracking-wide">Add-On Suite</div>
+            <div class="text-lg font-bold text-white mt-1">Cross-Sell</div>
+            <div class="text-xs text-slate-300 mt-1">SIP, FD &amp; Protection Plans</div>
+          </div>
+          <div class="bg-slate-800/80 border border-slate-700/70 rounded-2xl p-4">
+            <div class="text-xs font-medium text-slate-400 uppercase tracking-wide">Advisory Mode</div>
+            <div class="text-lg font-bold text-white mt-1">Demo Preview</div>
+            <div class="text-xs text-amber-300 mt-1">Illustrative sample data</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2B. SPECIAL OFFERS STRIP -->
+  <section class="bg-emerald-50 border-b border-emerald-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl border border-emerald-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">Limited Offer</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-1.5">First Month FREE — Stock Advisory</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Try our introductory 1st month equity guidance before choosing a paid plan.</p>
+          </div>
+          <button
+            type="button"
+            data-quick-offer="offer-free-month"
+            class="quick-offer-btn shrink-0 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap"
+          >
+            Claim Free Month
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-full">AMFI Registered</span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-1.5">Personalized Mutual Fund Portfolio</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Goal-based SIP &amp; mutual fund allocation tailored to your risk profile (ARN-353044).</p>
+          </div>
+          <button
+            type="button"
+            data-quick-offer="mf-personalized"
+            class="quick-offer-btn shrink-0 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap"
+          >
+            Get Portfolio
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MAIN CONTENT -->
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 flex-1 space-y-12">
+
+    <!-- 3A. ADVISORY & PRODUCT CATALOG -->
+    <section id="catalog">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <h3 class="text-2xl font-bold text-slate-900 tracking-tight">Plans &amp; Financial Products</h3>
+          <p class="text-sm text-slate-600 mt-1">Start with Direct Share Advisory plans, or switch tabs to browse SIP, Savings, and Insurance. <span class="text-slate-400">(Illustrative sample plans)</span></p>
+        </div>
+
+        <div id="filter-bar" class="flex flex-wrap md:flex-nowrap gap-1.5 shrink-0" role="group" aria-label="Filter products by category">
+          <button type="button" data-category="Equity Advisory" class="filter-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer bg-emerald-600 text-white">Equity Advisory</button>
+          <button type="button" data-category="All" class="filter-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">All</button>
+          <button type="button" data-category="Investment" class="filter-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Investment</button>
+          <button type="button" data-category="Savings" class="filter-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Savings</button>
+          <button type="button" data-category="Insurance" class="filter-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Insurance</button>
+        </div>
+      </div>
+
+      <!-- Product Grid (rendered by JavaScript) -->
+      <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" aria-live="polite"></div>
+    </section>
+
+    <!-- 3B. SAMPLE DIRECT SHARE ADVISORY CALL DESK -->
+    <section id="advisory-desk" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">Sample Advisory Call Desk</h3>
+            <span class="text-[11px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Demo Only</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">A preview of how your clients will see structured direct-share recommendations with clear risk levels.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="call-filter-bar" class="flex flex-wrap gap-1.5" role="group" aria-label="Filter sample calls by horizon">
+            <button type="button" data-horizon="All" class="call-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-900 text-white">All Calls</button>
+            <button type="button" data-horizon="Swing" class="call-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">Swing</button>
+            <button type="button" data-horizon="Positional" class="call-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">Positional</button>
+            <button type="button" data-horizon="Long-Term" class="call-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">Long-Term</button>
+          </div>
+          <button
+            id="toggle-add-call-btn"
+            type="button"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer whitespace-nowrap"
+          >
+            + Add New Call
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Add New Advisory Call Form -->
+      <form id="add-call-form" class="hidden bg-emerald-50/50 border-b border-emerald-100 p-5 sm:p-6" novalidate>
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <h4 class="text-sm font-bold text-slate-900">Publish New Advisory Call</h4>
+          <button id="cancel-add-call-btn" type="button" class="text-xs font-medium text-slate-500 hover:text-slate-800 cursor-pointer">Cancel</button>
+        </div>
+
+        <div id="call-form-error" class="hidden mb-3 text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label for="call-idea" class="block text-[11px] font-semibold text-slate-700 mb-1">Stock / Idea Name <span class="text-rose-500">*</span></label>
+            <input id="call-idea" type="text" placeholder="e.g., Sample Pharma Co." class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="call-sector" class="block text-[11px] font-semibold text-slate-700 mb-1">Sector <span class="text-rose-500">*</span></label>
+            <input id="call-sector" type="text" placeholder="e.g., Healthcare" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="call-action" class="block text-[11px] font-semibold text-slate-700 mb-1">Action</label>
+            <select id="call-action" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="BUY">BUY</option>
+              <option value="ACCUMULATE">ACCUMULATE</option>
+              <option value="HOLD">HOLD</option>
+              <option value="SELL">SELL</option>
+            </select>
+          </div>
+          <div>
+            <label for="call-horizon" class="block text-[11px] font-semibold text-slate-700 mb-1">Horizon</label>
+            <select id="call-horizon" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="Swing">Swing</option>
+              <option value="Positional">Positional</option>
+              <option value="Long-Term">Long-Term</option>
+            </select>
+          </div>
+          <div>
+            <label for="call-entry" class="block text-[11px] font-semibold text-slate-700 mb-1">Entry Zone <span class="text-rose-500">*</span></label>
+            <input id="call-entry" type="text" placeholder="e.g., ₹520 – ₹535" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="call-target" class="block text-[11px] font-semibold text-slate-700 mb-1">Target <span class="text-rose-500">*</span></label>
+            <input id="call-target" type="text" placeholder="e.g., ₹610" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="call-stoploss" class="block text-[11px] font-semibold text-slate-700 mb-1">Stop-Loss <span class="text-rose-500">*</span></label>
+            <input id="call-stoploss" type="text" placeholder="e.g., ₹485" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="call-status" class="block text-[11px] font-semibold text-slate-700 mb-1">Status</label>
+            <select id="call-status" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="Open">Open</option>
+              <option value="Active">Active</option>
+              <option value="Target Near">Target Near</option>
+              <option value="Closed">Closed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-4 flex items-center justify-end gap-2">
+          <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white transition cursor-pointer">
+            Save Call to Desk
+          </button>
+        </div>
+      </form>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[640px]">
+          <thead>
+            <tr class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-200">
+              <th class="py-3 px-5 font-semibold">Idea (Illustrative)</th>
+              <th class="py-3 px-4 font-semibold">Action</th>
+              <th class="py-3 px-4 font-semibold">Horizon</th>
+              <th class="py-3 px-4 font-semibold">Entry Zone</th>
+              <th class="py-3 px-4 font-semibold">Target</th>
+              <th class="py-3 px-4 font-semibold">Stop-Loss</th>
+              <th class="py-3 px-4 font-semibold text-right">Status</th>
+              <th class="py-3 px-4 font-semibold text-right">Manage</th>
+            </tr>
+          </thead>
+          <tbody id="advisory-calls-body" class="divide-y divide-slate-100 text-sm"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3B-2. RISK-REWARD & POSITION SIZE CALCULATOR -->
+    <section id="calculator-section" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900">Risk-Reward &amp; Position Size Calculator</h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Plan exact share quantity based on your capital and maximum risk per trade before entering any call.</p>
+        </div>
+        <div class="flex items-center gap-1.5" role="group" aria-label="Quick risk presets">
+          <button type="button" data-risk-preset="0.5" class="risk-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">0.5% Risk</button>
+          <button type="button" data-risk-preset="1" class="risk-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-600 text-white transition cursor-pointer">1% Risk</button>
+          <button type="button" data-risk-preset="2" class="risk-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">2% Risk</button>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Inputs -->
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label for="calc-capital" class="block text-xs font-semibold text-slate-700 mb-1">Total Trading Capital (₹)</label>
+            <input id="calc-capital" type="number" min="1000" step="1000" value="200000" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+
+          <div>
+            <label for="calc-risk-pct" class="block text-xs font-semibold text-slate-700 mb-1">Risk per Trade (%)</label>
+            <input id="calc-risk-pct" type="number" min="0.1" max="10" step="0.1" value="1" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+
+          <div>
+            <label for="calc-entry" class="block text-xs font-semibold text-slate-700 mb-1">Entry Price (₹)</label>
+            <input id="calc-entry" type="number" min="1" step="1" value="850" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+
+          <div>
+            <label for="calc-target" class="block text-xs font-semibold text-slate-700 mb-1">Target Price (₹)</label>
+            <input id="calc-target" type="number" min="1" step="1" value="960" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+
+          <div>
+            <label for="calc-sl" class="block text-xs font-semibold text-slate-700 mb-1">Stop-Loss Price (₹)</label>
+            <input id="calc-sl" type="number" min="1" step="1" value="795" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+
+          <div id="calc-error" class="hidden sm:col-span-2 text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></div>
+        </div>
+
+        <!-- Live Output Summary -->
+        <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-800">
+            <div>
+              <div class="text-xs font-medium text-slate-400 uppercase tracking-wide">Recommended Position Size</div>
+              <div id="out-qty" class="text-3xl font-extrabold text-emerald-400 mt-1 tabular-nums">36 Shares</div>
+            </div>
+            <div class="text-right">
+              <div class="text-xs font-medium text-slate-400 uppercase tracking-wide">Risk : Reward</div>
+              <div id="out-rr" class="text-xl font-bold text-white mt-1 tabular-nums">1 : 2.00</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="bg-slate-800/80 rounded-xl p-3">
+              <div class="text-[11px] text-slate-400">Capital Required</div>
+              <div id="out-deployed" class="text-sm font-bold text-white mt-0.5 tabular-nums">₹30,600</div>
+            </div>
+            <div class="bg-slate-800/80 rounded-xl p-3">
+              <div class="text-[11px] text-slate-400">Max Risk (at SL)</div>
+              <div id="out-risk" class="text-sm font-bold text-rose-400 mt-0.5 tabular-nums">₹1,980</div>
+            </div>
+            <div class="bg-slate-800/80 rounded-xl p-3 col-span-2 sm:col-span-1">
+              <div class="text-[11px] text-slate-400">Est. Reward</div>
+              <div id="out-reward" class="text-sm font-bold text-emerald-400 mt-0.5 tabular-nums">₹3,960</div>
+            </div>
+          </div>
+
+          <!-- Visual Risk vs Reward Bar -->
+          <div>
+            <div class="flex justify-between text-[11px] text-slate-400 mb-1.5">
+              <span>Risk Share</span>
+              <span>Reward Share</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden flex">
+              <div id="rr-bar-risk" class="bg-rose-500 h-full transition-all duration-300" style="width: 33%;"></div>
+              <div id="rr-bar-reward" class="bg-emerald-500 h-full transition-all duration-300" style="width: 67%;"></div>
+            </div>
+          </div>
+
+          <p id="out-note" class="text-[11px] text-slate-400 leading-relaxed">
+            Calculated for disciplined position sizing (excludes brokerage, STT, and taxes).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3C. SAVED INQUIRIES (LEAD TRACKER) -->
+    <section id="inquiries-section" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">Saved Client Inquiries</h3>
+            <span id="inquiry-count-badge" class="inline-flex items-center justify-center min-w-6 h-5 px-2 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">0</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Submitted callback requests appear here automatically. Click a status badge to track follow-ups.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <button
+            id="export-csv-btn"
+            type="button"
+            class="hidden px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white transition cursor-pointer whitespace-nowrap"
+          >
+            Export CSV
+          </button>
+          <button
+            id="clear-inquiries-btn"
+            type="button"
+            class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 border border-rose-200 hover:bg-rose-50 transition cursor-pointer whitespace-nowrap"
+          >
+            Clear All Inquiries
+          </button>
+        </div>
+      </div>
+
+      <div id="inquiries-container" class="p-5 sm:p-6"></div>
+    </section>
+
+  </main>
+
+  <!-- 4. CUSTOM BRAND FOOTER & COMPLIANCE -->
+  <footer id="brand-footer" class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-6 pb-6 border-b border-slate-800">
+        <div class="max-w-lg">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-extrabold text-base">₹</div>
+            <h4 id="footer-brand-name" class="text-lg font-bold text-white">Fin Mart</h4>
+          </div>
+          <p id="footer-tagline" class="text-xs text-slate-400 mt-2 leading-relaxed">
+            Research-backed direct share advisory &amp; wealth solutions based in Delhi.
+          </p>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-300 mt-3">
+            <span id="footer-phone-display">WhatsApp: +91 9667435261</span>
+            <a id="footer-email-link" href="mailto:sursaurabh101@gmail.com" class="hover:text-emerald-400 transition">sursaurabh101@gmail.com</a>
+            <span id="footer-contact-display">Delhi, India</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a
+            href="https://sursaurabh101-lang.github.io/fin-mart/amfi-certificate.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-700/60 transition"
+          >
+            View AMFI Certificate
+          </a>
+          <button
+            id="toggle-brand-settings-btn"
+            type="button"
+            class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition cursor-pointer"
+          >
+            Edit Brand Settings
+          </button>
+          <a
+            id="footer-wa-link"
+            href="#inquiries-section"
+            class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition"
+          >
+            WhatsApp Desk
+          </a>
+        </div>
+      </div>
+
+      <!-- Inline Brand Customization Form -->
+      <form id="brand-settings-form" class="hidden my-6 p-4 sm:p-5 rounded-2xl bg-slate-800/80 border border-slate-700 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h5 class="text-sm font-bold text-white">Customize Your Brand &amp; WhatsApp Lead Number</h5>
+          <button id="close-brand-settings-btn" type="button" class="text-xs text-slate-400 hover:text-white cursor-pointer">Close</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label for="brand-name-input" class="block text-[11px] font-semibold text-slate-300 mb-1">Brand Name</label>
+            <input id="brand-name-input" type="text" placeholder="e.g., Your Advisory Firm" class="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="brand-wa-input" class="block text-[11px] font-semibold text-slate-300 mb-1">Advisor WhatsApp (with 91)</label>
+            <input id="brand-wa-input" type="tel" placeholder="e.g., 919876543210" class="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="brand-contact-input" class="block text-[11px] font-semibold text-slate-300 mb-1">Email / City</label>
+            <input id="brand-contact-input" type="text" placeholder="e.g., desk@yourdomain.com · Delhi" class="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="brand-compliance-input" class="block text-[11px] font-semibold text-slate-300 mb-1">Registration / Disclosure Line</label>
+            <input id="brand-compliance-input" type="text" placeholder="e.g., SEBI Reg. No.: [Add yours]" class="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2">
+          <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition cursor-pointer">
+            Save Brand Details
+          </button>
+        </div>
+      </form>
+
+      <div class="mt-5 p-4 rounded-xl bg-slate-800/70 border border-slate-700/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div>
+          <div class="text-slate-400 uppercase tracking-wide text-[10px] font-semibold">Distributor Name</div>
+          <div class="text-white font-semibold mt-0.5">SUR SAURABH</div>
+        </div>
+        <div>
+          <div class="text-slate-400 uppercase tracking-wide text-[10px] font-semibold">AMFI Regn. No.</div>
+          <div class="text-emerald-400 font-semibold mt-0.5">ARN-353044</div>
+        </div>
+        <div>
+          <div class="text-slate-400 uppercase tracking-wide text-[10px] font-semibold">EUIN</div>
+          <div class="text-white font-semibold mt-0.5">E673517</div>
+        </div>
+        <div>
+          <div class="text-slate-400 uppercase tracking-wide text-[10px] font-semibold">ARN Validity</div>
+          <div class="text-white font-semibold mt-0.5">11-Feb-2026 to 28-Jan-2029</div>
+        </div>
+      </div>
+
+      <div class="pt-4 text-xs text-slate-400 leading-relaxed space-y-1.5">
+        <p id="footer-compliance-display"><strong class="text-slate-200">Compliance / Registration:</strong> Add your real regulatory registration details (e.g., SEBI RA / IA number) via Edit Brand Settings before going live.</p>
+        <p><strong class="text-slate-300">Privacy:</strong> <a href="https://sursaurabh101-lang.github.io/fin-mart/privacy.html" class="text-emerald-400 hover:underline">View Privacy Policy</a></p>
+        <p><strong class="text-slate-300">Demo Notice:</strong> Sample advisory plans, fees, returns, and stock calls shown here are illustrative placeholders for building and testing this app—not live market prices or investment advice. Investments in securities market are subject to market risks.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 5. SHORTLIST & LEAD CAPTURE MODAL -->
+  <div id="summary-modal" class="fixed inset-0 z-30 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full overflow-hidden border border-slate-200">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 id="modal-title" class="text-base font-bold text-slate-900">Your Shortlisted Plans</h3>
+          <p id="modal-subtitle" class="text-xs text-slate-500 mt-0.5">Review your picks before requesting an advisor callback.</p>
+        </div>
+        <button id="close-modal-btn" type="button" class="text-slate-400 hover:text-slate-700 text-xl leading-none px-1 cursor-pointer" aria-label="Close">&times;</button>
+      </div>
+
+      <!-- Step A: Shortlist Review -->
+      <div id="modal-review-view">
+        <div id="modal-body" class="p-5 max-h-80 overflow-y-auto"></div>
+
+        <div id="modal-footer" class="px-5 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2.5">
+          <button id="clear-shortlist-btn" type="button" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-200 transition cursor-pointer">Clear All</button>
+          <button id="request-callback-btn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer">Request Callback</button>
+        </div>
+      </div>
+
+      <!-- Step B: Customer Lead Capture Form -->
+      <form id="lead-form" class="hidden" novalidate>
+        <div class="p-5 space-y-4 max-h-[65vh] overflow-y-auto">
+          <div id="form-error" class="hidden text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></div>
+
+          <div>
+            <label for="lead-name" class="block text-xs font-semibold text-slate-700 mb-1">Full Name <span class="text-rose-500">*</span></label>
+            <input
+              id="lead-name"
+              type="text"
+              placeholder="e.g., Rahul Sharma"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+            />
+          </div>
+
+          <div>
+            <label for="lead-phone" class="block text-xs font-semibold text-slate-700 mb-1">Phone Number (WhatsApp / Call) <span class="text-rose-500">*</span></label>
+            <input
+              id="lead-phone"
+              type="tel"
+              placeholder="e.g., 9876543210"
+              maxlength="13"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="lead-capital" class="block text-xs font-semibold text-slate-700 mb-1">Capital Size <span class="text-rose-500">*</span></label>
+              <select
+                id="lead-capital"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+              >
+                <option value="">Select range</option>
+                <option value="Under ₹1 Lakh">Under ₹1 Lakh</option>
+                <option value="₹1L – ₹5 Lakh">₹1L – ₹5 Lakh</option>
+                <option value="₹5L – ₹25 Lakh">₹5L – ₹25 Lakh</option>
+                <option value="₹25 Lakh+">₹25 Lakh+</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="lead-risk" class="block text-xs font-semibold text-slate-700 mb-1">Risk Appetite <span class="text-rose-500">*</span></label>
+              <select
+                id="lead-risk"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+              >
+                <option value="">Select profile</option>
+                <option value="Conservative">Conservative</option>
+                <option value="Moderate">Moderate</option>
+                <option value="Aggressive">Aggressive</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 mb-1">Selected Plans</div>
+            <p id="form-selected-plans" class="text-xs font-medium text-slate-800"></p>
+          </div>
+        </div>
+
+        <div class="px-5 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2.5">
+          <button id="back-to-review-btn" type="button" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-200 transition cursor-pointer">&larr; Back</button>
+          <button type="submit" class="px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer">Save &amp; Prepare WhatsApp</button>
+        </div>
+      </form>
+
+      <!-- Step C: Confirmation & Direct WhatsApp Send -->
+      <div id="lead-success-view" class="hidden">
+        <div class="p-5 text-center space-y-3">
+          <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mx-auto font-bold">✓</div>
+          <h4 class="text-base font-bold text-slate-900">Inquiry Saved!</h4>
+          <p id="lead-success-summary" class="text-xs text-slate-600 leading-relaxed"></p>
+          <div id="lead-wa-warning" class="hidden text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 text-left">
+            Tip: Advisor WhatsApp number abhi set nahi hai. Footer me <strong>Edit Brand Settings</strong> se apna number save karein taaki direct chat open ho.
+          </div>
+          <a
+            id="send-wa-direct-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition"
+          >
+            Send Inquiry on WhatsApp &rarr;
+          </a>
+        </div>
+        <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+          <button id="copy-lead-wa-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-200 transition cursor-pointer">Copy Message</button>
+          <button id="done-success-btn" type="button" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white transition cursor-pointer">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-40 hidden bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg"></div>
+
+  <script>
+    // =====================================================
+    // PART 1: DATA — Direct Equity Advisory + Financial Products
+    // =====================================================
+    const PRODUCTS = [
+      // FEATURED OFFERS
+      {
+        id: 'offer-free-month',
+        name: 'First Month Free — Stock Advisory',
+        category: 'Equity Advisory',
+        badge: '1st Month FREE',
+        highlight: 'Introductory Equity Guidance',
+        minAmount: '₹0 for Month 1 (Offer)',
+        risk: 'Moderate–High',
+        summary: 'Experience our research-backed direct share guidance free for the first month before opting into any regular plan.'
+      },
+      {
+        id: 'mf-personalized',
+        name: 'Personalized Mutual Fund Portfolio',
+        category: 'Investment',
+        badge: 'AMFI Registered',
+        highlight: 'Goal-Based SIP & Allocation',
+        minAmount: 'Custom (ARN-353044)',
+        risk: 'Tailored to Profile',
+        summary: 'Get a personalized mutual fund portfolio built around your goals, time horizon, and risk appetite by an AMFI Registered Mutual Fund Distributor.'
+      },
+
+      // PRIMARY FOCUS: Direct Share Advisory
+      {
+        id: 'adv-largecap',
+        name: 'Core Compounders Basket',
+        category: 'Equity Advisory',
+        badge: 'Most Popular',
+        highlight: '12–15 Stock Model Portfolio',
+        minAmount: '₹2,999 / quarter (demo)',
+        risk: 'Moderate',
+        summary: 'Research-backed direct equity allocation in quality large-cap leaders with quarterly rebalancing alerts and buy/hold rationale.'
+      },
+      {
+        id: 'adv-swing',
+        name: 'Swing & Positional Desk',
+        category: 'Equity Advisory',
+        badge: 'Active Calls',
+        highlight: '4–6 Calls / month (demo)',
+        minAmount: '₹1,499 / month (demo)',
+        risk: 'Moderate–High',
+        summary: 'Structured 2 to 12 week direct share setups combining technical momentum with fundamentals, complete with Entry, Target, and Stop-Loss.'
+      },
+      {
+        id: 'adv-midcap',
+        name: 'Emerging Mid-Cap Growth',
+        category: 'Equity Advisory',
+        badge: 'Long-Term',
+        highlight: 'High-Conviction Deep Dives',
+        minAmount: '₹4,999 / quarter (demo)',
+        risk: 'High',
+        summary: 'Bottom-up research on fast-growing mid-cap and SME businesses with earnings trackers, valuation checks, and exit triggers.'
+      },
+
+      // SECONDARY SUITE: Traditional Financial Products (from v1)
+      {
+        id: 'sip-index',
+        name: 'Index Equity SIP',
+        category: 'Investment',
+        badge: '',
+        highlight: '12% p.a. (illustrative)',
+        minAmount: '₹500 / month',
+        risk: 'Moderate–High',
+        summary: 'Automated monthly investing into a diversified basket of large-cap companies for long-term wealth building.'
+      },
+      {
+        id: 'fd-plus',
+        name: 'Fixed Deposit Plus',
+        category: 'Savings',
+        badge: '',
+        highlight: '7.5% p.a. (illustrative)',
+        minAmount: '₹5,000 one-time',
+        risk: 'Low',
+        summary: 'Predictable fixed returns over a 1 to 5 year tenure with flexible monthly or maturity payout options.'
+      },
+      {
+        id: 'term-shield',
+        name: 'Term Life Shield',
+        category: 'Insurance',
+        badge: '',
+        highlight: '₹1 Cr Cover',
+        minAmount: 'From ₹650 / month',
+        risk: 'Protection',
+        summary: 'Pure life protection designed to secure your family’s financial future at an affordable fixed premium.'
+      },
+      {
+        id: 'health-care',
+        name: 'Family Health Cover',
+        category: 'Insurance',
+        badge: '',
+        highlight: '₹10 Lakh Cover',
+        minAmount: 'From ₹950 / month',
+        risk: 'Protection',
+        summary: 'Cashless hospitalization coverage for your family with annual health checkups and no-claim bonus.'
+      }
+    ];
+
+    // Sample Advisory Call Desk entries (purely illustrative placeholders)
+    const DEFAULT_CALLS = [
+      {
+        id: 'call-1',
+        idea: 'Sample Large-Cap Bank (Demo)',
+        sector: 'Financials',
+        action: 'BUY',
+        horizon: 'Long-Term',
+        entry: '₹1,420 – ₹1,450',
+        target: '₹1,780',
+        stopLoss: '₹1,310',
+        status: 'Open'
+      },
+      {
+        id: 'call-2',
+        idea: 'Sample IT Services Leader (Demo)',
+        sector: 'Technology',
+        action: 'ACCUMULATE',
+        horizon: 'Positional',
+        entry: '₹3,200 – ₹3,280',
+        target: '₹3,750',
+        stopLoss: '₹3,020',
+        status: 'Open'
+      },
+      {
+        id: 'call-3',
+        idea: 'Sample Auto Ancillary (Demo)',
+        sector: 'Auto & Mobility',
+        action: 'BUY',
+        horizon: 'Swing',
+        entry: '₹840 – ₹860',
+        target: '₹960',
+        stopLoss: '₹795',
+        status: 'Active'
+      },
+      {
+        id: 'call-4',
+        idea: 'Sample Power Grid Utility (Demo)',
+        sector: 'Energy',
+        action: 'HOLD',
+        horizon: 'Long-Term',
+        entry: '₹290 – ₹305',
+        target: '₹370',
+        stopLoss: '₹265',
+        status: 'Target Near'
+      }
+    ];
+
+    // =====================================================
+    // PART 2: STATE — Current filters & shortlist selection
+    // =====================================================
+    let activeCategory = 'Equity Advisory';
+    let activeHorizon = 'All';
+    const shortlistedIds = new Set();
+    const STORAGE_KEY = 'finmart_equity_inquiries_v1';
+    const CALLS_STORAGE_KEY = 'finmart_equity_calls_v1';
+    const BRAND_STORAGE_KEY = 'finmart_brand_config_v3';
+    const DEFAULT_BRAND = {
+      name: 'Fin Mart',
+      whatsapp: '919667435261',
+      contact: 'Delhi, India',
+      compliance: 'SUR SAURABH — AMFI Registered Mutual Fund Distributor (ARN-353044 | EUIN: E673517 | Valid: 11-Feb-2026 to 28-Jan-2029). Mutual fund & securities investments are subject to market risks. Direct stock advisory requires separate SEBI RA/IA registration where applicable.'
+    };
+    let brandConfig = loadBrandConfig();
+    let lastInquiryWaMessage = '';
+
+    function loadBrandConfig() {
+      try {
+        const raw = localStorage.getItem(BRAND_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        return parsed && typeof parsed === 'object' ? { ...DEFAULT_BRAND, ...parsed } : { ...DEFAULT_BRAND };
+      } catch (err) {
+        return { ...DEFAULT_BRAND };
+      }
+    }
+
+    function saveBrandConfig() {
+      try {
+        localStorage.setItem(BRAND_STORAGE_KEY, JSON.stringify(brandConfig));
+      } catch (err) {
+        // Ignore storage errors inside restricted contexts
+      }
+    }
+
+    function cleanPhoneForWa(raw) {
+      const digits = String(raw || '').replace(/\D/g, '');
+      if (digits.length === 10) return '91' + digits;
+      return digits;
+    }
+    let advisoryCalls = loadCalls();
+
+    function loadCalls() {
+      try {
+        const raw = localStorage.getItem(CALLS_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        return Array.isArray(parsed) && parsed.length > 0 ? parsed : DEFAULT_CALLS.slice();
+      } catch (err) {
+        return DEFAULT_CALLS.slice();
+      }
+    }
+
+    function saveCalls() {
+      try {
+        localStorage.setItem(CALLS_STORAGE_KEY, JSON.stringify(advisoryCalls));
+      } catch (err) {
+        // Ignore storage errors inside restricted contexts
+      }
+    }
+    const STATUS_CYCLE = ['New', 'Contacted', 'Closed'];
+    let inquiries = loadInquiries();
+
+    function loadInquiries() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveInquiries() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(inquiries));
+      } catch (err) {
+        // Ignore storage errors inside restricted contexts
+      }
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // DOM references
+    const productGrid = document.getElementById('product-grid');
+    const advisoryCallsBody = document.getElementById('advisory-calls-body');
+    const shortlistCount = document.getElementById('shortlist-count');
+    const filterBar = document.getElementById('filter-bar');
+    const callFilterBar = document.getElementById('call-filter-bar');
+    const summaryModal = document.getElementById('summary-modal');
+    const modalBody = document.getElementById('modal-body');
+    const openSummaryBtn = document.getElementById('open-summary-btn');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const clearShortlistBtn = document.getElementById('clear-shortlist-btn');
+    const requestCallbackBtn = document.getElementById('request-callback-btn');
+    const modalTitle = document.getElementById('modal-title');
+    const modalSubtitle = document.getElementById('modal-subtitle');
+    const modalReviewView = document.getElementById('modal-review-view');
+    const leadForm = document.getElementById('lead-form');
+    const formError = document.getElementById('form-error');
+    const leadNameInput = document.getElementById('lead-name');
+    const leadPhoneInput = document.getElementById('lead-phone');
+    const leadCapitalInput = document.getElementById('lead-capital');
+    const leadRiskInput = document.getElementById('lead-risk');
+    const formSelectedPlans = document.getElementById('form-selected-plans');
+    const backToReviewBtn = document.getElementById('back-to-review-btn');
+    const inquiriesContainer = document.getElementById('inquiries-container');
+    const inquiryCountBadge = document.getElementById('inquiry-count-badge');
+    const navInquiryCount = document.getElementById('nav-inquiry-count');
+    const clearInquiriesBtn = document.getElementById('clear-inquiries-btn');
+    const exportCsvBtn = document.getElementById('export-csv-btn');
+    const toggleAddCallBtn = document.getElementById('toggle-add-call-btn');
+    const cancelAddCallBtn = document.getElementById('cancel-add-call-btn');
+    const addCallForm = document.getElementById('add-call-form');
+    const callFormError = document.getElementById('call-form-error');
+    const callIdeaInput = document.getElementById('call-idea');
+    const callSectorInput = document.getElementById('call-sector');
+    const callActionInput = document.getElementById('call-action');
+    const callHorizonInput = document.getElementById('call-horizon');
+    const callEntryInput = document.getElementById('call-entry');
+    const callTargetInput = document.getElementById('call-target');
+    const callStopLossInput = document.getElementById('call-stoploss');
+    const callStatusInput = document.getElementById('call-status');
+    const calcCapitalInput = document.getElementById('calc-capital');
+    const calcRiskPctInput = document.getElementById('calc-risk-pct');
+    const calcEntryInput = document.getElementById('calc-entry');
+    const calcTargetInput = document.getElementById('calc-target');
+    const calcSlInput = document.getElementById('calc-sl');
+    const calcError = document.getElementById('calc-error');
+    const outQty = document.getElementById('out-qty');
+    const outRr = document.getElementById('out-rr');
+    const outDeployed = document.getElementById('out-deployed');
+    const outRisk = document.getElementById('out-risk');
+    const outReward = document.getElementById('out-reward');
+    const rrBarRisk = document.getElementById('rr-bar-risk');
+    const rrBarReward = document.getElementById('rr-bar-reward');
+    const outNote = document.getElementById('out-note');
+    const riskPresetBtns = document.querySelectorAll('.risk-preset-btn');
+    const leadSuccessView = document.getElementById('lead-success-view');
+    const leadSuccessSummary = document.getElementById('lead-success-summary');
+    const leadWaWarning = document.getElementById('lead-wa-warning');
+    const sendWaDirectBtn = document.getElementById('send-wa-direct-btn');
+    const copyLeadWaBtn = document.getElementById('copy-lead-wa-btn');
+    const doneSuccessBtn = document.getElementById('done-success-btn');
+    const headerBrandName = document.getElementById('header-brand-name');
+    const footerBrandName = document.getElementById('footer-brand-name');
+    const footerPhoneDisplay = document.getElementById('footer-phone-display');
+    const footerContactDisplay = document.getElementById('footer-contact-display');
+    const footerComplianceDisplay = document.getElementById('footer-compliance-display');
+    const footerWaLink = document.getElementById('footer-wa-link');
+    const toggleBrandSettingsBtn = document.getElementById('toggle-brand-settings-btn');
+    const closeBrandSettingsBtn = document.getElementById('close-brand-settings-btn');
+    const brandSettingsForm = document.getElementById('brand-settings-form');
+    const brandNameInput = document.getElementById('brand-name-input');
+    const brandWaInput = document.getElementById('brand-wa-input');
+    const brandContactInput = document.getElementById('brand-contact-input');
+    const brandComplianceInput = document.getElementById('brand-compliance-input');
+    const toastEl = document.getElementById('toast');
+
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add('hidden');
+      }, 2800);
+    }
+
+    // =====================================================
+    // PART 3: RENDER — Draw cards, sample call desk & modal
+    // =====================================================
+    function renderProducts() {
+      const visible = activeCategory === 'All'
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === activeCategory);
+
+      productGrid.innerHTML = visible.map(product => {
+        const isSelected = shortlistedIds.has(product.id);
+        const isAdvisory = product.category === 'Equity Advisory';
+        return `
+          <article class="bg-white rounded-2xl border ${
+            isSelected
+              ? 'border-emerald-500 ring-2 ring-emerald-100'
+              : isAdvisory
+                ? 'border-emerald-200 hover:border-emerald-400'
+                : 'border-slate-200 hover:border-slate-300'
+          } p-5 shadow-xs flex flex-col justify-between transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${
+                    isAdvisory ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-700'
+                  }">${product.category}</span>
+                  ${product.badge ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-900 text-white">${product.badge}</span>` : ''}
+                </div>
+                <span class="text-xs font-medium text-slate-500 shrink-0">${product.risk}</span>
+              </div>
+
+              <h4 class="text-lg font-bold text-slate-900">${product.name}</h4>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">${product.summary}</p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div>
+                  <div class="text-xs text-slate-500">${isAdvisory ? 'What You Get' : 'Key Benefit'}</div>
+                  <div class="text-sm font-semibold text-emerald-700 mt-0.5">${product.highlight}</div>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-500">${isAdvisory ? 'Advisory Fee' : 'Starts At'}</div>
+                  <div class="text-sm font-semibold text-slate-900 mt-0.5">${product.minAmount}</div>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              data-product-id="${product.id}"
+              class="toggle-btn mt-5 w-full py-2.5 px-4 rounded-xl text-sm font-semibold transition cursor-pointer ${
+                isSelected
+                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-300 hover:bg-emerald-100'
+                  : isAdvisory
+                    ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                    : 'bg-slate-900 text-white hover:bg-slate-800'
+              }"
+            >
+              ${isSelected ? '✓ Added to Shortlist' : '+ Add to Shortlist'}
+            </button>
+          </article>
+        `;
+      }).join('');
+
+      shortlistCount.textContent = String(shortlistedIds.size);
+    }
+
+    function renderCalls() {
+      const visibleCalls = activeHorizon === 'All'
+        ? advisoryCalls
+        : advisoryCalls.filter(c => c.horizon === activeHorizon);
+
+      if (visibleCalls.length === 0) {
+        advisoryCallsBody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-8 px-5 text-center text-sm text-slate-500">
+              No advisory calls in this horizon yet. Click <strong>+ Add New Call</strong> to publish one.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      advisoryCallsBody.innerHTML = visibleCalls.map(call => {
+        const actionClass = call.action === 'BUY'
+          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          : call.action === 'ACCUMULATE'
+            ? 'bg-sky-50 text-sky-700 border-sky-200'
+            : call.action === 'SELL'
+              ? 'bg-rose-50 text-rose-700 border-rose-200'
+              : 'bg-amber-50 text-amber-700 border-amber-200';
+
+        const statusClass = call.status === 'Target Near'
+          ? 'bg-emerald-100 text-emerald-800'
+          : call.status === 'Closed'
+            ? 'bg-slate-200 text-slate-600'
+            : 'bg-slate-100 text-slate-700';
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-3.5 px-5">
+              <div class="font-semibold text-slate-900">${escapeHtml(call.idea)}</div>
+              <div class="text-xs text-slate-500">${escapeHtml(call.sector)}</div>
+            </td>
+            <td class="py-3.5 px-4">
+              <span class="inline-block text-xs font-bold px-2 py-0.5 rounded border ${actionClass}">${escapeHtml(call.action)}</span>
+            </td>
+            <td class="py-3.5 px-4 text-slate-700 font-medium">${escapeHtml(call.horizon)}</td>
+            <td class="py-3.5 px-4 text-slate-700 tabular-nums">${escapeHtml(call.entry)}</td>
+            <td class="py-3.5 px-4 font-semibold text-emerald-700 tabular-nums">${escapeHtml(call.target)}</td>
+            <td class="py-3.5 px-4 font-semibold text-rose-600 tabular-nums">${escapeHtml(call.stopLoss)}</td>
+            <td class="py-3.5 px-4 text-right">
+              <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full ${statusClass}">${escapeHtml(call.status)}</span>
+            </td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <button
+                type="button"
+                data-copy-call-id="${escapeHtml(call.id)}"
+                class="copy-wa-btn text-xs font-semibold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2 py-1 rounded-md mr-2 transition cursor-pointer"
+              >
+                Copy WA
+              </button>
+              <button
+                type="button"
+                data-delete-call-id="${escapeHtml(call.id)}"
+                class="delete-call-btn text-xs font-medium text-rose-600 hover:text-rose-700 cursor-pointer"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderModal() {
+      const selected = PRODUCTS.filter(p => shortlistedIds.has(p.id));
+      if (selected.length === 0) {
+        modalBody.innerHTML = `
+          <div class="text-center py-6">
+            <p class="text-sm text-slate-500">No plans shortlisted yet.</p>
+            <p class="text-xs text-slate-400 mt-1">Click "+ Add to Shortlist" on any advisory or financial plan to request a callback.</p>
+          </div>
+        `;
+        requestCallbackBtn.disabled = true;
+        requestCallbackBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        clearShortlistBtn.classList.add('hidden');
+        return;
+      }
+
+      modalBody.innerHTML = `
+        <ul class="space-y-3">
+          ${selected.map(p => `
+            <li class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div>
+                <div class="text-sm font-semibold text-slate-900">${p.name}</div>
+                <div class="text-xs text-slate-500">${p.category} · ${p.minAmount}</div>
+              </div>
+              <button type="button" data-remove-id="${p.id}" class="remove-item-btn text-xs font-medium text-rose-600 hover:text-rose-700 cursor-pointer">Remove</button>
+            </li>
+          `).join('')}
+        </ul>
+      `;
+      requestCallbackBtn.disabled = false;
+      requestCallbackBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      clearShortlistBtn.classList.remove('hidden');
+    }
+
+    function renderInquiries() {
+      const count = inquiries.length;
+      inquiryCountBadge.textContent = String(count);
+      navInquiryCount.textContent = String(count);
+
+      if (count === 0) {
+        clearInquiriesBtn.classList.add('hidden');
+        exportCsvBtn.classList.add('hidden');
+        inquiriesContainer.innerHTML = `
+          <div class="text-center py-8 border border-dashed border-slate-200 rounded-xl bg-slate-50/60">
+            <p class="text-sm font-medium text-slate-600">No client inquiries saved yet.</p>
+            <p class="text-xs text-slate-400 mt-1">Shortlist a plan, click <strong>Request Callback</strong>, and submit the form to see it here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      clearInquiriesBtn.classList.remove('hidden');
+      exportCsvBtn.classList.remove('hidden');
+      inquiriesContainer.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${inquiries.map(item => {
+            const riskStyle = item.risk === 'Aggressive'
+              ? 'bg-rose-50 text-rose-700 border-rose-200'
+              : item.risk === 'Moderate'
+                ? 'bg-amber-50 text-amber-700 border-amber-200'
+                : 'bg-sky-50 text-sky-700 border-sky-200';
+            const statusStyle = item.status === 'Closed'
+              ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+              : item.status === 'Contacted'
+                ? 'bg-sky-100 text-sky-800 border-sky-200'
+                : 'bg-slate-900 text-white border-slate-900';
+
+            return `
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="font-bold text-slate-900 text-sm">${escapeHtml(item.name)}</div>
+                      <div class="text-xs text-slate-600 mt-0.5 tabular-nums">${escapeHtml(item.phone)} · <span class="text-slate-400">${escapeHtml(item.createdAt)}</span></div>
+                    </div>
+                    <button
+                      type="button"
+                      data-status-id="${item.id}"
+                      title="Click to update status"
+                      class="status-cycle-btn text-[11px] font-semibold px-2.5 py-1 rounded-full border transition cursor-pointer shrink-0 ${statusStyle}"
+                    >
+                      ${item.status}
+                    </button>
+                  </div>
+
+                  <div class="flex flex-wrap gap-1.5 mt-3">
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700">Capital: ${escapeHtml(item.capital)}</span>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md border ${riskStyle}">Risk: ${escapeHtml(item.risk)}</span>
+                  </div>
+
+                  <div class="text-xs text-slate-600 mt-2.5">
+                    <span class="font-semibold text-slate-700">Interested in:</span> ${escapeHtml(item.plans.join(', '))}
+                  </div>
+                </div>
+
+                <div class="pt-2 border-t border-slate-200/80 flex items-center justify-between gap-2">
+                  <span class="text-[11px] text-slate-400">Tap status to cycle</span>
+                  <div class="flex items-center gap-3">
+                    <button
+                      type="button"
+                      data-wa-inquiry-id="${escapeHtml(item.id)}"
+                      class="wa-inquiry-btn text-xs font-semibold text-emerald-700 hover:text-emerald-800 cursor-pointer"
+                    >
+                      WhatsApp
+                    </button>
+                    <button
+                      type="button"
+                      data-delete-id="${escapeHtml(item.id)}"
+                      class="delete-inquiry-btn text-xs font-medium text-rose-600 hover:text-rose-700 cursor-pointer"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function showReviewStep() {
+      modalTitle.textContent = 'Your Shortlisted Plans';
+      modalSubtitle.textContent = 'Review your picks before requesting an advisor callback.';
+      modalReviewView.classList.remove('hidden');
+      leadForm.classList.add('hidden');
+      leadSuccessView.classList.add('hidden');
+      formError.classList.add('hidden');
+      renderModal();
+    }
+
+    function showLeadFormStep() {
+      const selected = PRODUCTS.filter(p => shortlistedIds.has(p.id));
+      if (selected.length === 0) return;
+      modalTitle.textContent = 'Request Advisor Callback';
+      modalSubtitle.textContent = 'Share your details & risk profile so our team can reach out.';
+      formSelectedPlans.textContent = selected.map(p => p.name).join(', ');
+      formError.classList.add('hidden');
+      modalReviewView.classList.add('hidden');
+      leadSuccessView.classList.add('hidden');
+      leadForm.classList.remove('hidden');
+      leadNameInput.focus();
+    }
+
+    function openModal() {
+      showReviewStep();
+      summaryModal.classList.remove('hidden');
+      summaryModal.classList.add('flex');
+    }
+
+    function closeModal() {
+      summaryModal.classList.add('hidden');
+      summaryModal.classList.remove('flex');
+    }
+
+    // =====================================================
+    // PART 4: EVENTS — React to clicks
+    // =====================================================
+    filterBar.addEventListener('click', (event) => {
+      const btn = event.target.closest('.filter-btn');
+      if (!btn) return;
+      activeCategory = btn.dataset.category;
+
+      filterBar.querySelectorAll('.filter-btn').forEach(b => {
+        const isActive = b.dataset.category === activeCategory;
+        const isAdvisoryTab = b.dataset.category === 'Equity Advisory';
+        b.className = isActive
+          ? `filter-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer ${isAdvisoryTab ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white'}`
+          : 'filter-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:bg-slate-100';
+      });
+      renderProducts();
+    });
+
+    callFilterBar.addEventListener('click', (event) => {
+      const btn = event.target.closest('.call-filter-btn');
+      if (!btn) return;
+      activeHorizon = btn.dataset.horizon;
+
+      callFilterBar.querySelectorAll('.call-filter-btn').forEach(b => {
+        const isActive = b.dataset.horizon === activeHorizon;
+        b.className = isActive
+          ? 'call-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-900 text-white'
+          : 'call-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      renderCalls();
+    });
+
+    productGrid.addEventListener('click', (event) => {
+      const btn = event.target.closest('.toggle-btn');
+      if (!btn) return;
+      const id = btn.dataset.productId;
+      if (shortlistedIds.has(id)) {
+        shortlistedIds.delete(id);
+      } else {
+        shortlistedIds.add(id);
+      }
+      renderProducts();
+    });
+
+    modalBody.addEventListener('click', (event) => {
+      const btn = event.target.closest('.remove-item-btn');
+      if (!btn) return;
+      shortlistedIds.delete(btn.dataset.removeId);
+      renderProducts();
+      renderModal();
+    });
+
+    openSummaryBtn.addEventListener('click', openModal);
+    closeModalBtn.addEventListener('click', closeModal);
+    summaryModal.addEventListener('click', (event) => {
+      if (event.target === summaryModal) closeModal();
+    });
+
+    clearShortlistBtn.addEventListener('click', () => {
+      shortlistedIds.clear();
+      renderProducts();
+      renderModal();
+    });
+
+    requestCallbackBtn.addEventListener('click', showLeadFormStep);
+    backToReviewBtn.addEventListener('click', showReviewStep);
+
+    leadForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = leadNameInput.value.trim();
+      const rawPhone = leadPhoneInput.value.trim();
+      const digitsOnly = rawPhone.replace(/\D/g, '');
+      const capital = leadCapitalInput.value;
+      const risk = leadRiskInput.value;
+
+      if (name.length < 2) {
+        formError.textContent = 'Please enter your full name (at least 2 characters).';
+        formError.classList.remove('hidden');
+        return;
+      }
+      if (digitsOnly.length < 10) {
+        formError.textContent = 'Please enter a valid 10-digit phone number.';
+        formError.classList.remove('hidden');
+        return;
+      }
+      if (!capital) {
+        formError.textContent = 'Please select your approximate capital size.';
+        formError.classList.remove('hidden');
+        return;
+      }
+      if (!risk) {
+        formError.textContent = 'Please select your risk appetite.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      const selectedPlans = PRODUCTS.filter(p => shortlistedIds.has(p.id)).map(p => p.name);
+      const now = new Date();
+      const formattedTime = now.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) +
+        ', ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+      const newInquiry = {
+        id: 'inq-' + Date.now(),
+        name,
+        phone: rawPhone,
+        capital,
+        risk,
+        plans: selectedPlans,
+        status: 'New',
+        createdAt: formattedTime
+      };
+
+      inquiries.unshift(newInquiry);
+      saveInquiries();
+      shortlistedIds.clear();
+      leadForm.reset();
+      formError.classList.add('hidden');
+      renderProducts();
+      renderInquiries();
+
+      lastInquiryWaMessage = [
+        `Hello ${brandConfig.name}, I would like an advisor callback.`,
+        `Name: ${name}`,
+        `Phone: ${rawPhone}`,
+        `Capital Size: ${capital}`,
+        `Risk Appetite: ${risk}`,
+        `Plans: ${selectedPlans.join(', ')}`
+      ].join('\n');
+
+      const advisorWa = cleanPhoneForWa(brandConfig.whatsapp);
+      const waBase = advisorWa
+        ? `https://wa.me/${advisorWa}?text=${encodeURIComponent(lastInquiryWaMessage)}`
+        : `https://wa.me/?text=${encodeURIComponent(lastInquiryWaMessage)}`;
+
+      sendWaDirectBtn.href = waBase;
+      leadSuccessSummary.textContent = `${name}, aapki inquiry Saved Client Inquiries me save ho gayi hai. Niche button dabakar seedha WhatsApp par bhej sakte hain.`;
+      if (advisorWa) {
+        leadWaWarning.classList.add('hidden');
+      } else {
+        leadWaWarning.classList.remove('hidden');
+      }
+
+      modalTitle.textContent = 'Ready to Send on WhatsApp';
+      modalSubtitle.textContent = 'Tap below to send your pre-filled inquiry message.';
+      leadForm.classList.add('hidden');
+      leadSuccessView.classList.remove('hidden');
+      showToast(`Inquiry saved for ${name}!`);
+    });
+
+    inquiriesContainer.addEventListener('click', (event) => {
+      const statusBtn = event.target.closest('.status-cycle-btn');
+      if (statusBtn) {
+        const id = statusBtn.dataset.statusId;
+        const item = inquiries.find(i => i.id === id);
+        if (item) {
+          const nextIdx = (STATUS_CYCLE.indexOf(item.status) + 1) % STATUS_CYCLE.length;
+          item.status = STATUS_CYCLE[nextIdx];
+          saveInquiries();
+          renderInquiries();
+        }
+        return;
+      }
+
+      const waBtn = event.target.closest('.wa-inquiry-btn');
+      if (waBtn) {
+        const id = waBtn.dataset.waInquiryId;
+        const item = inquiries.find(i => i.id === id);
+        if (item) {
+          const clientPhone = cleanPhoneForWa(item.phone);
+          const msg = `Hello ${item.name}, thank you for contacting ${brandConfig.name} regarding ${item.plans.join(', ')}. When is a good time for a quick call?`;
+          const url = clientPhone
+            ? `https://wa.me/${clientPhone}?text=${encodeURIComponent(msg)}`
+            : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+          window.open(url, '_blank', 'noopener,noreferrer');
+        }
+        return;
+      }
+
+      const deleteBtn = event.target.closest('.delete-inquiry-btn');
+      if (deleteBtn) {
+        const id = deleteBtn.dataset.deleteId;
+        inquiries = inquiries.filter(i => i.id !== id);
+        saveInquiries();
+        renderInquiries();
+        showToast('Inquiry deleted.');
+      }
+    });
+
+    clearInquiriesBtn.addEventListener('click', () => {
+      inquiries = [];
+      saveInquiries();
+      renderInquiries();
+      showToast('All saved inquiries cleared.');
+    });
+
+    // Toggle Add New Call form
+    toggleAddCallBtn.addEventListener('click', () => {
+      const isHidden = addCallForm.classList.contains('hidden');
+      if (isHidden) {
+        addCallForm.classList.remove('hidden');
+        callFormError.classList.add('hidden');
+        callIdeaInput.focus();
+      } else {
+        addCallForm.classList.add('hidden');
+      }
+    });
+
+    cancelAddCallBtn.addEventListener('click', () => {
+      addCallForm.classList.add('hidden');
+      callFormError.classList.add('hidden');
+      addCallForm.reset();
+    });
+
+    addCallForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const idea = callIdeaInput.value.trim();
+      const sector = callSectorInput.value.trim();
+      const action = callActionInput.value;
+      const horizon = callHorizonInput.value;
+      const entry = callEntryInput.value.trim();
+      const target = callTargetInput.value.trim();
+      const stopLoss = callStopLossInput.value.trim();
+      const status = callStatusInput.value;
+
+      if (!idea || !sector || !entry || !target || !stopLoss) {
+        callFormError.textContent = 'Please fill in Stock Name, Sector, Entry Zone, Target, and Stop-Loss.';
+        callFormError.classList.remove('hidden');
+        return;
+      }
+
+      const newCall = {
+        id: 'call-' + Date.now(),
+        idea,
+        sector,
+        action,
+        horizon,
+        entry,
+        target,
+        stopLoss,
+        status
+      };
+
+      advisoryCalls.unshift(newCall);
+      saveCalls();
+      addCallForm.reset();
+      addCallForm.classList.add('hidden');
+      callFormError.classList.add('hidden');
+      renderCalls();
+      showToast(`New ${action} call added for ${idea}!`);
+    });
+
+    function copyTextToClipboard(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => {
+          fallbackCopyText(text, successMsg);
+        });
+      } else {
+        fallbackCopyText(text, successMsg);
+      }
+    }
+
+    function fallbackCopyText(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Could not copy automatically. Please copy manually.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    advisoryCallsBody.addEventListener('click', (event) => {
+      const copyBtn = event.target.closest('.copy-wa-btn');
+      if (copyBtn) {
+        const id = copyBtn.dataset.copyCallId;
+        const call = advisoryCalls.find(c => c.id === id);
+        if (call) {
+          const waMessage = [
+            `*${brandConfig.name} Alert (${call.horizon})*`,
+            `Idea: *${call.idea}* (${call.sector})`,
+            `Action: *${call.action}*`,
+            `Entry Zone: ${call.entry}`,
+            `Target: ${call.target}`,
+            `Stop-Loss: ${call.stopLoss}`,
+            `Status: ${call.status}`,
+            `_Illustrative demo alert — not SEBI-registered investment advice._`
+          ].join('\n');
+          copyTextToClipboard(waMessage, `WhatsApp alert copied for ${call.idea}!`);
+        }
+        return;
+      }
+
+      const btn = event.target.closest('.delete-call-btn');
+      if (!btn) return;
+      const id = btn.dataset.deleteCallId;
+      advisoryCalls = advisoryCalls.filter(c => c.id !== id);
+      saveCalls();
+      renderCalls();
+      showToast('Advisory call removed.');
+    });
+
+    // Export Inquiries to CSV (with UTF-8 BOM for Excel compatibility)
+    function csvEscape(value) {
+      const str = String(value ?? '');
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+
+    exportCsvBtn.addEventListener('click', () => {
+      if (inquiries.length === 0) {
+        showToast('No inquiries to export yet.');
+        return;
+      }
+      const headers = ['Date & Time', 'Client Name', 'Phone', 'Capital Size', 'Risk Appetite', 'Selected Plans', 'Status'];
+      const rows = inquiries.map(item => [
+        item.createdAt,
+        item.name,
+        item.phone,
+        item.capital,
+        item.risk,
+        item.plans.join('; '),
+        item.status
+      ].map(csvEscape).join(','));
+
+      const csvContent = '\uFEFF' + [headers.map(csvEscape).join(','), ...rows].join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'fin_mart_client_inquiries.csv';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${inquiries.length} ${inquiries.length === 1 ? 'inquiry' : 'inquiries'} to CSV!`);
+    });
+
+    // Risk-Reward & Position Size Calculator
+    function formatINR(value) {
+      return '₹' + Math.round(value).toLocaleString('en-IN');
+    }
+
+    function updateCalculator() {
+      const capital = Number(calcCapitalInput.value);
+      const riskPct = Number(calcRiskPctInput.value);
+      const entry = Number(calcEntryInput.value);
+      const target = Number(calcTargetInput.value);
+      const sl = Number(calcSlInput.value);
+
+      if (!capital || !riskPct || !entry || !target || !sl || capital <= 0 || riskPct <= 0 || entry <= 0 || target <= 0 || sl <= 0) {
+        calcError.textContent = 'Please enter positive values in all fields.';
+        calcError.classList.remove('hidden');
+        outQty.textContent = '—';
+        outRr.textContent = '—';
+        outDeployed.textContent = '—';
+        outRisk.textContent = '—';
+        outReward.textContent = '—';
+        return;
+      }
+
+      const riskPerShare = Math.abs(entry - sl);
+      const rewardPerShare = Math.abs(target - entry);
+
+      if (riskPerShare === 0) {
+        calcError.textContent = 'Entry Price and Stop-Loss cannot be equal.';
+        calcError.classList.remove('hidden');
+        outQty.textContent = '—';
+        outRr.textContent = '—';
+        return;
+      }
+
+      const isLong = target > entry && entry > sl;
+      const isShort = target < entry && entry < sl;
+      if (!isLong && !isShort) {
+        calcError.textContent = 'For a BUY setup use Target > Entry > Stop-Loss (or Target < Entry < Stop-Loss for SELL).';
+        calcError.classList.remove('hidden');
+      } else {
+        calcError.classList.add('hidden');
+      }
+
+      const maxRiskBudget = (capital * riskPct) / 100;
+      const qty = Math.max(0, Math.floor(maxRiskBudget / riskPerShare));
+      const deployed = qty * entry;
+      const totalRisk = qty * riskPerShare;
+      const totalReward = qty * rewardPerShare;
+      const rrRatio = rewardPerShare / riskPerShare;
+      const riskSharePct = Math.round((riskPerShare / (riskPerShare + rewardPerShare)) * 100);
+      const rewardSharePct = 100 - riskSharePct;
+
+      outQty.textContent = `${qty} ${qty === 1 ? 'Share' : 'Shares'}`;
+      outRr.textContent = `1 : ${rrRatio.toFixed(2)}`;
+      outDeployed.textContent = formatINR(deployed);
+      outRisk.textContent = formatINR(totalRisk);
+      outReward.textContent = formatINR(totalReward);
+      rrBarRisk.style.width = `${riskSharePct}%`;
+      rrBarReward.style.width = `${rewardSharePct}%`;
+
+      const directionLabel = isShort ? 'SELL (Short)' : 'BUY (Long)';
+      outNote.textContent = deployed > capital
+        ? `${directionLabel} · Warning: Capital required exceeds your ₹${capital.toLocaleString('en-IN')} capital — reduce quantity or widen capital.`
+        : `${directionLabel} · Max risk budget is ${formatINR(maxRiskBudget)} (${riskPct}% of capital). Excludes brokerage & taxes.`;
+    }
+
+    [calcCapitalInput, calcRiskPctInput, calcEntryInput, calcTargetInput, calcSlInput].forEach(input => {
+      input.addEventListener('input', updateCalculator);
+    });
+
+    riskPresetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        calcRiskPctInput.value = btn.dataset.riskPreset;
+        riskPresetBtns.forEach(b => {
+          const active = b === btn;
+          b.className = active
+            ? 'risk-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-600 text-white transition cursor-pointer'
+            : 'risk-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+        });
+        updateCalculator();
+      });
+    });
+
+    // Brand footer & WhatsApp settings
+    function renderBrand() {
+      const displayName = brandConfig.name || DEFAULT_BRAND.name;
+      headerBrandName.textContent = displayName;
+      footerBrandName.textContent = displayName;
+      const advisorWa = cleanPhoneForWa(brandConfig.whatsapp);
+      footerPhoneDisplay.textContent = advisorWa ? `WhatsApp: +${advisorWa}` : 'WhatsApp: Not set yet';
+      footerContactDisplay.textContent = brandConfig.contact || DEFAULT_BRAND.contact;
+      footerComplianceDisplay.innerHTML = `<strong class="text-slate-200">Compliance / Registration:</strong> ${escapeHtml(brandConfig.compliance || DEFAULT_BRAND.compliance)}`;
+
+      if (advisorWa) {
+        footerWaLink.href = `https://wa.me/${advisorWa}?text=${encodeURIComponent(`Hello ${displayName}, I want to know more about your Direct Share Advisory plans.`)}`;
+        footerWaLink.target = '_blank';
+        footerWaLink.rel = 'noopener noreferrer';
+        footerWaLink.textContent = 'Chat on WhatsApp';
+      } else {
+        footerWaLink.href = '#inquiries-section';
+        footerWaLink.removeAttribute('target');
+        footerWaLink.textContent = 'WhatsApp Desk';
+      }
+    }
+
+    toggleBrandSettingsBtn.addEventListener('click', () => {
+      const isHidden = brandSettingsForm.classList.contains('hidden');
+      if (isHidden) {
+        brandNameInput.value = brandConfig.name || '';
+        brandWaInput.value = brandConfig.whatsapp || '';
+        brandContactInput.value = brandConfig.contact || '';
+        brandComplianceInput.value = brandConfig.compliance || '';
+        brandSettingsForm.classList.remove('hidden');
+        brandNameInput.focus();
+      } else {
+        brandSettingsForm.classList.add('hidden');
+      }
+    });
+
+    closeBrandSettingsBtn.addEventListener('click', () => {
+      brandSettingsForm.classList.add('hidden');
+    });
+
+    brandSettingsForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      brandConfig = {
+        name: brandNameInput.value.trim() || DEFAULT_BRAND.name,
+        whatsapp: brandWaInput.value.trim(),
+        contact: brandContactInput.value.trim() || DEFAULT_BRAND.contact,
+        compliance: brandComplianceInput.value.trim() || DEFAULT_BRAND.compliance
+      };
+      saveBrandConfig();
+      renderBrand();
+      brandSettingsForm.classList.add('hidden');
+      showToast('Brand & WhatsApp settings saved!');
+    });
+
+    copyLeadWaBtn.addEventListener('click', () => {
+      if (!lastInquiryWaMessage) return;
+      copyTextToClipboard(lastInquiryWaMessage, 'Inquiry message copied!');
+    });
+
+    doneSuccessBtn.addEventListener('click', closeModal);
+
+    // Quick Offer CTAs -> shortlist offer & open callback modal directly
+    document.querySelectorAll('.quick-offer-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const offerId = btn.dataset.quickOffer;
+        shortlistedIds.add(offerId);
+        renderProducts();
+        openModal();
+        showLeadFormStep();
+      });
+    });
+
+    // Initial render on page load
+    renderBrand();
+    renderProducts();
+    renderCalls();
+    renderInquiries();
+    updateCalculator();
+
+    // =====================================================
+    // PART 5: PWA — Install prompt & Service Worker
+    // =====================================================
+    const installPwaBtn = document.getElementById('install-pwa-btn');
+    let deferredInstallPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      if (installPwaBtn) {
+        installPwaBtn.classList.remove('hidden');
+        installPwaBtn.classList.add('inline-flex');
+      }
+    });
+
+    if (installPwaBtn) {
+      installPwaBtn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          showToast('Fin Mart installed on your device!');
+        }
+        deferredInstallPrompt = null;
+        installPwaBtn.classList.add('hidden');
+        installPwaBtn.classList.remove('inline-flex');
+      });
+    }
+
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
